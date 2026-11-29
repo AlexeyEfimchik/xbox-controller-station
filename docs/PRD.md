@@ -110,15 +110,14 @@ For each connected controller the list shows:
 | ID | Requirement |
 |---|---|
 | FR-6.1 | Slot number, 1 to 4. |
-| FR-6.2 | Battery level (for wireless controllers). |
-| FR-6.3 | Activity indicator: highlights the controller that sent the last signal. |
-| FR-6.4 | On/off switch for emulation on that controller (see FR-4.6). |
+| FR-6.2 | Activity indicator: highlights the controller that sent the last signal. |
+| FR-6.3 | On/off switch for emulation on that controller (see FR-4.6). |
 
 In addition:
 
 | ID | Requirement |
 |---|---|
-| FR-6.5 | The main window shows the current global emulation state (on or off). |
+| FR-6.4 | The main window shows the current global emulation state (on or off). |
 
 ### 5.7 Settings
 
@@ -155,14 +154,14 @@ In addition:
 
 ## 7. Technical notes
 
-- **Input API:** XInput (limit of 4 controllers). It also provides battery level and vibration control.
+- **Input API:** XInput (limit of 4 controllers). It also provides vibration control.
 - **Mouse emulation:** Win32 `SendInput`.
 - **Elevation:** the application manifest requests administrator rights (`requireAdministrator`). Without it, Windows (UIPI) blocks input to windows that run with higher privileges.
 - **Known limitation:** even with administrator rights, Windows does not accept emulated input on the secure desktop (UAC prompts, the lock screen, Ctrl+Alt+Del screen).
 
 ## 8. Acceptance criteria (v1)
 
-1. When 1 to 4 Xbox controllers are connected (USB, Bluetooth or adapter), all of them appear in the list with their slot number. Wireless controllers show their battery level.
+1. When 1 to 4 Xbox controllers are connected (USB, Bluetooth or adapter), all of them appear in the list with their slot number.
 2. The left stick of any enabled controller moves the cursor. The right stick scrolls.
 3. A single press of X is a left click, a double press is a double click, holding X while moving the stick selects or drags. B does the same with the right button.
 4. Disconnecting a controller or turning emulation off while X or B is held releases the mouse button.

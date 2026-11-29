@@ -4,7 +4,7 @@
 Turn controller state into mouse actions according to the fixed layout.
 
 ## PRD references
-FR-2.1–FR-2.4, FR-3.1–FR-3.4, FR-4.6, FR-5.1, FR-5.2, FR-6.3, FR-7.1–FR-7.3.
+FR-2.1–FR-2.4, FR-3.1–FR-3.4, FR-4.6, FR-5.1, FR-5.2, FR-6.2, FR-7.1–FR-7.3.
 
 ## Scope
 - Mapping:
@@ -15,7 +15,7 @@ FR-2.1–FR-2.4, FR-3.1–FR-3.4, FR-4.6, FR-5.1, FR-5.2, FR-6.3, FR-7.1–FR-7.
 - Only controllers that are enabled in the list produce actions (FR-4.6).
 - Several controllers: "last signal wins" — when several controllers send input at the same time, the action that arrived last is applied and overrides the previous one. The exact definition of "signal" and "override" for sticks and buttons is fixed in the spec.
 - Automatic release: if a controller disconnects or is disabled while it holds X or B, send the matching button up.
-- Expose which controller sent the last signal (for the activity indicator, FR-6.3).
+- Expose which controller sent the last signal (for the activity indicator, FR-6.2).
 - Settings changes apply immediately, without a restart.
 - Uses the interfaces from XCS-5 and XCS-6; reads settings from XCS-4.
 

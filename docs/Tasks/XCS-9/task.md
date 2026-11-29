@@ -4,12 +4,11 @@
 Show connected controllers and the global emulation state in the main window.
 
 ## PRD references
-FR-4.6, FR-6.1–FR-6.5, FR-1.3.
+FR-4.6, FR-6.1–FR-6.4, FR-1.3.
 
 ## Scope
 - Controller list; for each connected controller:
   - slot number 1–4;
-  - battery level (wireless controllers);
   - activity indicator that highlights the controller that sent the last signal;
   - on/off switch that enables or disables emulation for that controller.
 - The list updates live on connect / disconnect.
