@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using XboxControllerStation.Core.Controllers;
 using XboxControllerStation.Core.Localization;
+using XboxControllerStation.Core.Mapping;
 using XboxControllerStation.Core.Mouse;
 using XboxControllerStation.Core.Settings;
 
@@ -17,6 +18,8 @@ public partial class App : Application
     public static ControllerService Controllers { get; } = new(new XInputNative(), TimeProvider.System);
 
     public static MouseService Mouse { get; } = new(new MouseNative());
+
+    public static InputMapper Mapper { get; } = new(Controllers, Mouse, () => Settings.Current, TimeProvider.System);
 
     protected override void OnStartup(StartupEventArgs e)
     {
