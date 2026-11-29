@@ -16,4 +16,12 @@ public static class AppStrings
     public const string ControllerLabel = nameof(ControllerLabel);
     public const string NoControllers = nameof(NoControllers);
     public const string SettingsButton = nameof(SettingsButton);
+    public const string SettingsTitle = nameof(SettingsTitle);
+    public const string BackButton = nameof(BackButton);
+    public const string CursorSensitivityLabel = nameof(CursorSensitivityLabel);
+    public const string DeadZoneLabel = nameof(DeadZoneLabel);
+    public const string ScrollSpeedLabel = nameof(ScrollSpeedLabel);
+    public const string LanguageLabel = nameof(LanguageLabel);
+    public const string LanguageEnglish = nameof(LanguageEnglish);
+    public const string LanguageRussian = nameof(LanguageRussian);
 }

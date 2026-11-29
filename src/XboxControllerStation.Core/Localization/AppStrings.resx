@@ -39,4 +39,28 @@
   <data name="SettingsButton" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="BackButton" xml:space="preserve">
+    <value>← Back</value>
+  </data>
+  <data name="CursorSensitivityLabel" xml:space="preserve">
+    <value>Cursor sensitivity</value>
+  </data>
+  <data name="DeadZoneLabel" xml:space="preserve">
+    <value>Stick dead zone</value>
+  </data>
+  <data name="ScrollSpeedLabel" xml:space="preserve">
+    <value>Scroll speed</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageRussian" xml:space="preserve">
+    <value>Русский</value>
+  </data>
 </root>

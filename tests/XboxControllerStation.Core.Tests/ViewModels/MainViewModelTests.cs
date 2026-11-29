@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 using XboxControllerStation.Core.Controllers;
+using XboxControllerStation.Core.Localization;
 using XboxControllerStation.Core.Mapping;
 using XboxControllerStation.Core.Settings;
 using XboxControllerStation.Core.Tests.Mapping;
@@ -12,6 +13,9 @@ public class MainViewModelTests
     private readonly FakeControllerSource _controllers = new();
     private readonly InputMapper _mapper;
     private readonly EmulationToggle _toggle;
+    private readonly SettingsViewModel _settings = new(
+        new SettingsService(new SettingsStore(Path.Combine(Path.GetTempPath(), "xcs-tests", Guid.NewGuid().ToString("N"), "settings.json"))),
+        new LocalizationService(AppStrings.ResourceManager));
     private readonly Queue<Action> _pending = new();
     private bool _queueDispatch;
 
@@ -173,7 +177,31 @@ public class MainViewModelTests
         Assert.Single(vm.Controllers);
     }
 
-    private MainViewModel CreateViewModel() => new(_controllers, _mapper, _toggle, Dispatch);
+    [Fact]
+    public void Settings_IsThePassedViewModel()
+    {
+        Assert.Same(_settings, CreateViewModel().Settings);
+    }
+
+    [Fact]
+    public void SettingsCommands_OpenAndCloseSettings()
+    {
+        var vm = CreateViewModel();
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        Assert.False(vm.IsSettingsOpen);
+
+        vm.OpenSettingsCommand.Execute(null);
+        Assert.True(vm.IsSettingsOpen);
+
+        vm.CloseSettingsCommand.Execute(null);
+        Assert.False(vm.IsSettingsOpen);
+
+        Assert.Equal([nameof(MainViewModel.IsSettingsOpen), nameof(MainViewModel.IsSettingsOpen)], changed);
+    }
+
+    private MainViewModel CreateViewModel() => new(_controllers, _mapper, _toggle, _settings, Dispatch);
 
     private void Dispatch(Action action)
     {

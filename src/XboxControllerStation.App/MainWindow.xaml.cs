@@ -8,6 +8,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new MainViewModel(App.Controllers, App.Mapper, App.Toggle, action => Dispatcher.BeginInvoke(action));
+        DataContext = new MainViewModel(
+            App.Controllers,
+            App.Mapper,
+            App.Toggle,
+            new SettingsViewModel(App.Settings, App.Localization),
+            action => Dispatcher.BeginInvoke(action));
     }
 }

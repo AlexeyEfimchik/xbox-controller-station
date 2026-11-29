@@ -49,104 +49,183 @@
         </Style>
     </Window.Resources>
 
-    <StackPanel Margin="16">
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-            <TextBlock Text="{loc:Loc EmulationLabel}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
-            <Ellipse Margin="0,0,6,0">
-                <Ellipse.Style>
-                    <Style TargetType="Ellipse" BasedOn="{StaticResource StateDot}">
-                        <Setter Property="Fill" Value="{StaticResource OffBrush}" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
-                                <Setter Property="Fill" Value="{StaticResource OnBrush}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Ellipse.Style>
-            </Ellipse>
-            <Grid VerticalAlignment="Center">
-                <TextBlock Text="{loc:Loc StateOn}">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock Text="{loc:Loc StateOff}">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </Grid>
-        </StackPanel>
-
-        <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,0,0,8" />
-
-        <TextBlock Text="{loc:Loc NoControllers}" Foreground="{StaticResource OffBrush}" Margin="8,12">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
+    <Grid Margin="16">
+        <StackPanel>
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasControllers}" Value="True">
+                        <DataTrigger Binding="{Binding IsSettingsOpen}" Value="True">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </TextBlock.Style>
-        </TextBlock>
-
-        <ItemsControl ItemsSource="{Binding Controllers}">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Border CornerRadius="4" Padding="8,6" Margin="0,2">
-                        <Border.Style>
-                            <Style TargetType="Border">
-                                <Setter Property="Background" Value="Transparent" />
+            </StackPanel.Style>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="{loc:Loc EmulationLabel}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <Ellipse Margin="0,0,6,0">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse" BasedOn="{StaticResource StateDot}">
+                            <Setter Property="Fill" Value="{StaticResource OffBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
+                                    <Setter Property="Fill" Value="{StaticResource OnBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <Grid VerticalAlignment="Center">
+                    <TextBlock Text="{loc:Loc StateOn}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
-                                        <Setter Property="Background" Value="{StaticResource ActiveRowBrush}" />
+                                    <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </Border.Style>
-                        <DockPanel>
-                            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}"
-                                          IsChecked="{Binding IsEnabled}" />
-                            <Ellipse Margin="0,0,10,0" StrokeThickness="1.5">
-                                <Ellipse.Style>
-                                    <Style TargetType="Ellipse" BasedOn="{StaticResource StateDot}">
-                                        <Setter Property="Stroke" Value="{StaticResource OffBrush}" />
-                                        <Setter Property="Fill" Value="Transparent" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
-                                                <Setter Property="Stroke" Value="{StaticResource OnBrush}" />
-                                                <Setter Property="Fill" Value="{StaticResource OnBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Ellipse.Style>
-                            </Ellipse>
-                            <TextBlock VerticalAlignment="Center">
-                                <Run Text="{loc:Loc ControllerLabel}" />
-                                <Run Text="{Binding Slot, Mode=OneWay}" />
-                            </TextBlock>
-                        </DockPanel>
-                    </Border>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{loc:Loc StateOff}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </StackPanel>
 
-        <Button Content="{loc:Loc SettingsButton}" IsEnabled="False" HorizontalAlignment="Right"
-                Padding="16,4" Margin="0,16,0,0" />
-    </StackPanel>
+            <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,0,0,8" />
+
+            <TextBlock Text="{loc:Loc NoControllers}" Foreground="{StaticResource OffBrush}" Margin="8,12">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasControllers}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <ItemsControl ItemsSource="{Binding Controllers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="4" Padding="8,6" Margin="0,2">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource ActiveRowBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <DockPanel>
+                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}"
+                                              IsChecked="{Binding IsEnabled}" />
+                                <Ellipse Margin="0,0,10,0" StrokeThickness="1.5">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse" BasedOn="{StaticResource StateDot}">
+                                            <Setter Property="Stroke" Value="{StaticResource OffBrush}" />
+                                            <Setter Property="Fill" Value="Transparent" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                    <Setter Property="Stroke" Value="{StaticResource OnBrush}" />
+                                                    <Setter Property="Fill" Value="{StaticResource OnBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock VerticalAlignment="Center">
+                                    <Run Text="{loc:Loc ControllerLabel}" />
+                                    <Run Text="{Binding Slot, Mode=OneWay}" />
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button Content="{loc:Loc SettingsButton}" Command="{Binding OpenSettingsCommand}" HorizontalAlignment="Right"
+                    Padding="16,4" Margin="0,16,0,0" />
+        </StackPanel>
+
+        <StackPanel>
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsSettingsOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+
+            <DockPanel Margin="0,0,0,12">
+                <Button Content="{loc:Loc BackButton}" Command="{Binding CloseSettingsCommand}" Padding="10,2" />
+                <TextBlock Text="{loc:Loc SettingsTitle}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0" />
+            </DockPanel>
+
+            <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,0,0,12" />
+
+            <StackPanel DataContext="{Binding Settings}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding CursorSensitivity}" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:Loc CursorSensitivityLabel}" />
+                </DockPanel>
+                <DockPanel Margin="0,4,0,16">
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding MinCursorSensitivity}" Width="28" Foreground="{StaticResource OffBrush}" VerticalAlignment="Center" />
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding MaxCursorSensitivity}" Width="28" TextAlignment="Right" Foreground="{StaticResource OffBrush}" VerticalAlignment="Center" />
+                    <Slider Minimum="{Binding MinCursorSensitivity}" Maximum="{Binding MaxCursorSensitivity}"
+                            Value="{Binding CursorSensitivity}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                </DockPanel>
+
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" FontWeight="SemiBold">
+                        <Run Text="{Binding DeadZonePercent, Mode=OneWay}" /><Run Text="%" />
+                    </TextBlock>
+                    <TextBlock Text="{loc:Loc DeadZoneLabel}" />
+                </DockPanel>
+                <DockPanel Margin="0,4,0,16">
+                    <TextBlock DockPanel.Dock="Left" Width="28" Foreground="{StaticResource OffBrush}" VerticalAlignment="Center">
+                        <Run Text="{Binding MinDeadZonePercent, Mode=OneWay}" /><Run Text="%" />
+                    </TextBlock>
+                    <TextBlock DockPanel.Dock="Right" Width="28" TextAlignment="Right" Foreground="{StaticResource OffBrush}" VerticalAlignment="Center">
+                        <Run Text="{Binding MaxDeadZonePercent, Mode=OneWay}" /><Run Text="%" />
+                    </TextBlock>
+                    <Slider Minimum="{Binding MinDeadZonePercent}" Maximum="{Binding MaxDeadZonePercent}"
+                            Value="{Binding DeadZonePercent}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                </DockPanel>
+
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding ScrollSpeed}" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:Loc ScrollSpeedLabel}" />
+                </DockPanel>
+                <DockPanel Margin="0,4,0,16">
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding MinScrollSpeed}" Width="28" Foreground="{StaticResource OffBrush}" VerticalAlignment="Center" />
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding MaxScrollSpeed}" Width="28" TextAlignment="Right" Foreground="{StaticResource OffBrush}" VerticalAlignment="Center" />
+                    <Slider Minimum="{Binding MinScrollSpeed}" Maximum="{Binding MaxScrollSpeed}"
+                            Value="{Binding ScrollSpeed}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                </DockPanel>
+
+                <DockPanel>
+                    <ComboBox DockPanel.Dock="Right" Width="160"
+                              ItemsSource="{Binding Languages}" DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Language" SelectedValue="{Binding SelectedLanguage}" />
+                    <TextBlock Text="{loc:Loc LanguageLabel}" VerticalAlignment="Center" />
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
 </Window>

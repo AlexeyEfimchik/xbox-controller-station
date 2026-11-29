@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Windows.Input;
 using XboxControllerStation.Core.Controllers;
 using XboxControllerStation.Core.Mapping;
 
@@ -8,11 +9,20 @@ public sealed class MainViewModel : ObservableObject
 {
     private readonly InputMapper _mapper;
     private bool _isEmulationEnabled;
+    private bool _isSettingsOpen;
 
     // Controller and mapper events arrive on the polling thread; dispatch moves them to the UI thread.
-    public MainViewModel(IControllerSource controllers, InputMapper mapper, EmulationToggle toggle, Action<Action> dispatch)
+    public MainViewModel(
+        IControllerSource controllers,
+        InputMapper mapper,
+        EmulationToggle toggle,
+        SettingsViewModel settings,
+        Action<Action> dispatch)
     {
         _mapper = mapper;
+        Settings = settings;
+        OpenSettingsCommand = new RelayCommand(() => IsSettingsOpen = true);
+        CloseSettingsCommand = new RelayCommand(() => IsSettingsOpen = false);
         _isEmulationEnabled = mapper.IsEmulationEnabled;
 
         controllers.Connected += (_, slot) => dispatch(() => AddController(slot));
@@ -35,6 +45,18 @@ public sealed class MainViewModel : ObservableObject
         get => _isEmulationEnabled;
         private set => SetProperty(ref _isEmulationEnabled, value);
     }
+
+    public SettingsViewModel Settings { get; }
+
+    public bool IsSettingsOpen
+    {
+        get => _isSettingsOpen;
+        private set => SetProperty(ref _isSettingsOpen, value);
+    }
+
+    public ICommand OpenSettingsCommand { get; }
+
+    public ICommand CloseSettingsCommand { get; }
 
     private ControllerItemViewModel CreateItem(int slot) =>
         new(slot, _mapper) { IsActive = _mapper.LastActiveSlot == slot };
