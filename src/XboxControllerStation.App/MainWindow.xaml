@@ -1,6 +1,8 @@
 ﻿<Window x:Class="XboxControllerStation.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:XboxControllerStation.App.Localization"
+        Title="{loc:Loc AppTitle}"
         Height="450" Width="800">
     <Grid />
 </Window>
