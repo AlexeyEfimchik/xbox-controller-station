@@ -1,19 +1,24 @@
-# XCS-12: Release build and acceptance testing
+# XCS-12: Release packaging and project docs
 
 ## Goal
-Produce the v1 release `.exe` and verify it against the PRD.
-
-## PRD references
-Section 8 (acceptance criteria 1–15), NFR-1, NFR-3, NFR-6.
+Make the product easy to build, package and reuse.
 
 ## Scope
-- Build the single-file self-contained `win-x64` executable.
-- Run every PRD acceptance criterion on clean Windows 10 x64 and Windows 11 x64 (no .NET preinstalled), with USB, Bluetooth and Xbox Wireless Adapter connections where available.
-- Record results in `docs/Tasks/XCS-12/acceptance-report.md`: criterion, OS, result, notes.
-- File a new task for each failed criterion.
+- Product version `1.0.0`, defined once in `Directory.Build.props`.
+- `build-release.ps1` in the repository root:
+  - reads the version from the build;
+  - runs the unit tests and stops if any fail;
+  - publishes the app in the Release configuration into `release_{version}/` (single self-contained `.exe`);
+  - copies `README.md` and `LICENSE` into that folder;
+  - packs the folder into `release_{version}.zip`;
+  - replaces an existing folder or archive of the same version.
+- `.gitignore` excludes `release_*/` and `release_*.zip`.
+- `README.md` in the repository root: what the product does, controls, requirements, how to run, build and release, repository layout, license.
+- `LICENSE`: MIT.
 
 ## Acceptance criteria
-- All 15 PRD acceptance criteria pass on both OS versions, or each failure has its own task.
+- Running `.\build-release.ps1` produces `release_1.0.0/` with the `.exe`, `README.md`, `LICENSE`, and `release_1.0.0.zip` with the same content.
+- `git status` does not show the release folder or archive.
 
 ## Dependencies
-XCS-2 – XCS-11.
+XCS-2.
