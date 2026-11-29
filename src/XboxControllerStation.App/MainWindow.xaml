@@ -3,6 +3,150 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:XboxControllerStation.App.Localization"
         Title="{loc:Loc AppTitle}"
-        Height="450" Width="800">
-    <Grid />
+        Width="420"
+        SizeToContent="Height"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <SolidColorBrush x:Key="OnBrush" Color="#2E7D32" />
+        <SolidColorBrush x:Key="OffBrush" Color="#9E9E9E" />
+        <SolidColorBrush x:Key="ActiveRowBrush" Color="#E8F5E9" />
+        <SolidColorBrush x:Key="DividerBrush" Color="#E0E0E0" />
+
+        <Style x:Key="StateDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="Switch" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock x:Name="OnText" Text="{loc:Loc StateOn}" Width="40" TextAlignment="Right"
+                                       VerticalAlignment="Center" Margin="0,0,8,0" Visibility="Collapsed" />
+                            <TextBlock x:Name="OffText" Text="{loc:Loc StateOff}" Width="40" TextAlignment="Right"
+                                       VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <Border x:Name="Track" Width="40" Height="20" CornerRadius="10"
+                                    Background="{StaticResource OffBrush}">
+                                <Ellipse x:Name="Thumb" Width="14" Height="14" Fill="White"
+                                         HorizontalAlignment="Left" Margin="3,0" />
+                            </Border>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="{StaticResource OnBrush}" />
+                                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="OnText" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="OffText" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="16">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="{loc:Loc EmulationLabel}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Ellipse Margin="0,0,6,0">
+                <Ellipse.Style>
+                    <Style TargetType="Ellipse" BasedOn="{StaticResource StateDot}">
+                        <Setter Property="Fill" Value="{StaticResource OffBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
+                                <Setter Property="Fill" Value="{StaticResource OnBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Ellipse.Style>
+            </Ellipse>
+            <Grid VerticalAlignment="Center">
+                <TextBlock Text="{loc:Loc StateOn}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Text="{loc:Loc StateOff}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsEmulationEnabled}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </StackPanel>
+
+        <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,0,0,8" />
+
+        <TextBlock Text="{loc:Loc NoControllers}" Foreground="{StaticResource OffBrush}" Margin="8,12">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasControllers}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <ItemsControl ItemsSource="{Binding Controllers}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border CornerRadius="4" Padding="8,6" Margin="0,2">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource ActiveRowBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <DockPanel>
+                            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}"
+                                          IsChecked="{Binding IsEnabled}" />
+                            <Ellipse Margin="0,0,10,0" StrokeThickness="1.5">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse" BasedOn="{StaticResource StateDot}">
+                                        <Setter Property="Stroke" Value="{StaticResource OffBrush}" />
+                                        <Setter Property="Fill" Value="Transparent" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource OnBrush}" />
+                                                <Setter Property="Fill" Value="{StaticResource OnBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock VerticalAlignment="Center">
+                                <Run Text="{loc:Loc ControllerLabel}" />
+                                <Run Text="{Binding Slot, Mode=OneWay}" />
+                            </TextBlock>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Content="{loc:Loc SettingsButton}" IsEnabled="False" HorizontalAlignment="Right"
+                Padding="16,4" Margin="0,16,0,0" />
+    </StackPanel>
 </Window>

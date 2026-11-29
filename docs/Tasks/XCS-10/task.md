@@ -7,6 +7,7 @@ Let the user change the settings from the UI.
 FR-7.1–FR-7.5.
 
 ## Scope
+- Enable the "Settings" button in the main window (XCS-9) and open the Settings view from it.
 - Controls for:
   - cursor sensitivity;
   - stick dead zone;

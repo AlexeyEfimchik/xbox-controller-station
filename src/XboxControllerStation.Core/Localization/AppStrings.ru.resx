@@ -21,4 +21,22 @@
   <data name="EmulationOffNotification" xml:space="preserve">
     <value>Эмуляция выключена</value>
   </data>
+  <data name="EmulationLabel" xml:space="preserve">
+    <value>Эмуляция:</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>Вкл</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>Выкл</value>
+  </data>
+  <data name="ControllerLabel" xml:space="preserve">
+    <value>Контроллер</value>
+  </data>
+  <data name="NoControllers" xml:space="preserve">
+    <value>Нет подключённых контроллеров</value>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
 </root>

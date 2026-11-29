@@ -21,4 +21,22 @@
   <data name="EmulationOffNotification" xml:space="preserve">
     <value>Emulation off</value>
   </data>
+  <data name="EmulationLabel" xml:space="preserve">
+    <value>Emulation:</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="ControllerLabel" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="NoControllers" xml:space="preserve">
+    <value>No controllers connected</value>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>Settings</value>
+  </data>
 </root>

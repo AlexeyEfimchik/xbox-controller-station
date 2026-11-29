@@ -13,7 +13,7 @@ FR-4.6, FR-6.1–FR-6.4, FR-1.3.
   - on/off switch that enables or disables emulation for that controller.
 - The list updates live on connect / disconnect.
 - Global emulation state indicator (on / off), updated when Y + A toggles it.
-- Navigation to the Settings view (XCS-10).
+- A "Settings" button, disabled until the Settings view exists (XCS-10).
 - All text from resource files (XCS-3).
 - MVVM: view models are testable without the UI.
 
