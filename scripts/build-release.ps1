@@ -5,12 +5,13 @@
 
 .DESCRIPTION
     Runs the unit tests, publishes the app as a single self-contained win-x64 executable into
-    release_{version}, copies README.md and LICENSE next to it and creates release_{version}.zip.
+    release_{version} in the repository root, copies README.md and LICENSE next to it and creates
+    release_{version}.zip.
     The version is read from Directory.Build.props. An existing folder or archive of the same
     version is replaced.
 
 .EXAMPLE
-    .\build-release.ps1
+    .\scripts\build-release.ps1
 #>
 [CmdletBinding()]
 param()
@@ -26,7 +27,7 @@ function Invoke-Dotnet {
     }
 }
 
-$root = $PSScriptRoot
+$root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root 'src\XboxControllerStation.App\XboxControllerStation.App.csproj'
 
 $version = (& dotnet msbuild $project -getProperty:Version | Out-String).Trim()

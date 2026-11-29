@@ -42,34 +42,6 @@ Closing the window asks whether to minimize the app to the tray or exit. In the 
 
 Settings (sensitivity, dead zone, scroll speed, language) are saved to `%LocalAppData%\XboxControllerStation\settings.json`.
 
-## Building from source
-
-Prerequisites: .NET 10 SDK (the exact version is pinned in `global.json`).
-
-```
-dotnet build
-dotnet test
-```
-
-### Release
-
-```
-.\build-release.ps1
-```
-
-The script runs the tests, publishes the app in the Release configuration into `release_{version}/` together with `README.md` and `LICENSE`, and packs it into `release_{version}.zip`. The version is set in `Directory.Build.props`. Release folders and archives are excluded from git.
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `src/XboxControllerStation.App` | WPF application: windows, tray, notifications |
-| `src/XboxControllerStation.Core` | Controller polling, input mapping, mouse output, settings, localization, view models |
-| `tests/XboxControllerStation.Core.Tests` | Unit tests for Core |
-| `docs/PRD.md` | Product requirements |
-| `docs/Tasks/` | Task tracker, task specs and architecture decision records |
-| `build-release.ps1` | Release build script |
-
 ## License
 
 [MIT](LICENSE)

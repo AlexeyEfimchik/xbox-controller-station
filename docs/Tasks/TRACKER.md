@@ -16,3 +16,4 @@ Statuses: `To Do`, `In Progress`, `Done`.
 | [XCS-10](XCS-10/task.md) | Settings view | Done | XCS-3, XCS-4, XCS-7, XCS-9 |
 | [XCS-11](XCS-11/task.md) | Window lifecycle and system tray | Done | XCS-3, XCS-8, XCS-9 |
 | [XCS-12](XCS-12/task.md) | Release packaging and project docs | Done | XCS-2 |
+| [XCS-13](XCS-13/task.md) | Move build docs out of the product README | Done | XCS-12 |

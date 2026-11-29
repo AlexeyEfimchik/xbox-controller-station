@@ -11,7 +11,7 @@ Xbox Controller Station: a Windows app (.NET 10, WPF) that turns Xbox controller
 | `docs/Tasks/XCS-{N}/task.md` | Task description: goal, scope, acceptance criteria, dependencies. |
 | `docs/Tasks/XCS-{N}/spec.md` | Technical spec for the task (created when the task starts). |
 | `docs/Tasks/XCS-{N}/adr/ADR-{NNN}-{short-title}.md` | Architecture decision records for the task. |
-| `build-release.ps1` | Builds the release into `release_{version}/` and `release_{version}.zip`. The version is set in `Directory.Build.props`. |
+| `scripts/` | Build scripts and their instructions (`scripts/README.md`). `build-release.ps1` builds the release into `release_{version}/` and `release_{version}.zip`; the version is set in `Directory.Build.props`. |
 
 ## Before starting work
 
