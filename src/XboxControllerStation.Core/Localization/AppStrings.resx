@@ -15,4 +15,10 @@
   <data name="AppTitle" xml:space="preserve">
     <value>Xbox Controller Station</value>
   </data>
+  <data name="EmulationOnNotification" xml:space="preserve">
+    <value>Emulation on</value>
+  </data>
+  <data name="EmulationOffNotification" xml:space="preserve">
+    <value>Emulation off</value>
+  </data>
 </root>

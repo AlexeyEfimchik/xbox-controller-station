@@ -29,7 +29,7 @@ internal sealed class FakeControllerSource : IControllerSource
     public void Poll(int slot, ControllerState state) =>
         StatePolled?.Invoke(this, new ControllerStateEventArgs(slot, state));
 
-    public void Vibrate(int slot)
-    {
-    }
+    public List<int> VibratedSlots { get; } = [];
+
+    public void Vibrate(int slot) => VibratedSlots.Add(slot);
 }

@@ -24,6 +24,7 @@ public sealed class InputMapper
     private readonly StickChannel _cursor = new();
     private readonly StickChannel _scroll = new();
     private long _activationSequence;
+    private bool _emulationEnabled = true;
 
     public InputMapper(IControllerSource controllers, IMouseOutput mouse, Func<AppSettings> settings, TimeProvider time)
     {
@@ -39,6 +40,39 @@ public sealed class InputMapper
     public event EventHandler<int?>? LastActiveSlotChanged;
 
     public int? LastActiveSlot { get; private set; }
+
+    public bool IsEmulationEnabled
+    {
+        get
+        {
+            lock (_sync)
+            {
+                return _emulationEnabled;
+            }
+        }
+    }
+
+    public void SetEmulationEnabled(bool enabled)
+    {
+        lock (_sync)
+        {
+            if (_emulationEnabled == enabled)
+            {
+                return;
+            }
+
+            _emulationEnabled = enabled;
+            if (!enabled)
+            {
+                foreach (var button in _mouse.HeldButtons)
+                {
+                    _mouse.ButtonUp(button);
+                }
+
+                _slots.Clear();
+            }
+        }
+    }
 
     public bool IsEnabled(int slot)
     {
@@ -85,7 +119,7 @@ public sealed class InputMapper
     {
         lock (_sync)
         {
-            if (_disabled.Contains(slot))
+            if (!_emulationEnabled || _disabled.Contains(slot))
             {
                 return;
             }

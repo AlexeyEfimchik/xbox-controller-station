@@ -8,4 +8,6 @@ public static class AppStrings
         new("XboxControllerStation.Core.Localization.AppStrings", typeof(AppStrings).Assembly);
 
     public const string AppTitle = nameof(AppTitle);
+    public const string EmulationOnNotification = nameof(EmulationOnNotification);
+    public const string EmulationOffNotification = nameof(EmulationOffNotification);
 }

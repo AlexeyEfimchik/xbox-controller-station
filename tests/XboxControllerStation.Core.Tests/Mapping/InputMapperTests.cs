@@ -335,6 +335,56 @@ public class InputMapperTests
         Assert.Null(_mapper.LastActiveSlot);
     }
 
+    [Fact]
+    public void Emulation_EnabledByDefault()
+    {
+        Assert.True(_mapper.IsEmulationEnabled);
+    }
+
+    [Fact]
+    public void Emulation_TurnOff_ReleasesHeldButtons()
+    {
+        Connect(1);
+        Tick(1, Buttons(ControllerButtons.X | ControllerButtons.B));
+
+        _mapper.SetEmulationEnabled(false);
+
+        Assert.False(_mapper.IsEmulationEnabled);
+        Assert.Empty(_mouse.HeldButtons);
+    }
+
+    [Fact]
+    public void Emulation_Off_IgnoresAllInput()
+    {
+        var lastActiveChanges = 0;
+        _mapper.LastActiveSlotChanged += (_, _) => lastActiveChanges++;
+        Connect(1);
+        _mapper.SetEmulationEnabled(false);
+
+        Tick(1, new ControllerState(ControllerButtons.X | ControllerButtons.Y, new StickPosition(1, 0), new StickPosition(0, 1)));
+        Tick(1, Idle);
+
+        Assert.Empty(_mouse.Moves);
+        Assert.Empty(_mouse.Scrolls);
+        Assert.Empty(_mouse.ButtonEvents);
+        Assert.Equal(0, lastActiveChanges);
+    }
+
+    [Fact]
+    public void Emulation_TurnOn_StartsWithBaselineAndResumes()
+    {
+        Connect(1);
+        _mapper.SetEmulationEnabled(false);
+        Tick(1, Buttons(ControllerButtons.X));
+
+        _mapper.SetEmulationEnabled(true);
+        Tick(1, new ControllerState(ControllerButtons.X, new StickPosition(1, 0), default));
+        Tick(1, new ControllerState(ControllerButtons.X, new StickPosition(1, 0), default));
+
+        Assert.Empty(_mouse.ButtonEvents);
+        Assert.Equal([(10, 0)], _mouse.Moves);
+    }
+
     private static ControllerState Left(double x, double y) => new(ControllerButtons.None, new StickPosition(x, y), default);
 
     private static ControllerState Right(double x, double y) => new(ControllerButtons.None, default, new StickPosition(x, y));

@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using XboxControllerStation.App.Notifications;
 using XboxControllerStation.Core.Controllers;
 using XboxControllerStation.Core.Localization;
 using XboxControllerStation.Core.Mapping;
@@ -21,9 +22,14 @@ public partial class App : Application
 
     public static InputMapper Mapper { get; } = new(Controllers, Mouse, () => Settings.Current, TimeProvider.System);
 
+    public static EmulationToggle Toggle { get; } = new(Controllers, Mapper);
+
     protected override void OnStartup(StartupEventArgs e)
     {
         Localization.LanguageChanged += (_, language) => Settings.Update(Settings.Current with { Language = language });
+        Toggle.Toggled += (_, enabled) => ToastNotifier.Show(
+            Localization[AppStrings.AppTitle],
+            Localization[enabled ? AppStrings.EmulationOnNotification : AppStrings.EmulationOffNotification]);
 
         _poller = new ControllerPoller(Controllers);
         _poller.Start();
