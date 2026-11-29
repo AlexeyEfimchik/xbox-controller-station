@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using XboxControllerStation.Core.Controllers;
 using XboxControllerStation.Core.Localization;
+using XboxControllerStation.Core.Mouse;
 using XboxControllerStation.Core.Settings;
 
 namespace XboxControllerStation.App;
@@ -15,6 +16,8 @@ public partial class App : Application
 
     public static ControllerService Controllers { get; } = new(new XInputNative(), TimeProvider.System);
 
+    public static MouseService Mouse { get; } = new(new MouseNative());
+
     protected override void OnStartup(StartupEventArgs e)
     {
         Localization.LanguageChanged += (_, language) => Settings.Update(Settings.Current with { Language = language });
@@ -28,6 +31,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _poller?.Dispose();
+        Mouse.ReleaseAll();
         base.OnExit(e);
     }
 }
