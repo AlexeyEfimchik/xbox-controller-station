@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/XboxControllerStation.App/XboxControllerStation.App.csproj" />
+    <Project Path="src/XboxControllerStation.Core/XboxControllerStation.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/XboxControllerStation.Core.Tests/XboxControllerStation.Core.Tests.csproj" />
+  </Folder>
+</Solution>

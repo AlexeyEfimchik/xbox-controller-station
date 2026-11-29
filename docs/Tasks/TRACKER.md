@@ -5,7 +5,7 @@ Statuses: `To Do`, `In Progress`, `Done`.
 | ID | Title | Status | Depends on |
 |---|---|---|---|
 | [XCS-1](XCS-1/task.md) | Product requirements document | Done | — |
-| [XCS-2](XCS-2/task.md) | Solution scaffolding and build | To Do | — |
+| [XCS-2](XCS-2/task.md) | Solution scaffolding and build | Done | — |
 | [XCS-3](XCS-3/task.md) | Localization infrastructure | To Do | XCS-2 |
 | [XCS-4](XCS-4/task.md) | Settings model and persistence | To Do | XCS-2 |
 | [XCS-5](XCS-5/task.md) | Controller detection and state polling | To Do | XCS-2 |

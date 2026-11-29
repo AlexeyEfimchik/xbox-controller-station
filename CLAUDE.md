@@ -25,6 +25,38 @@ Xbox Controller Station: a Windows app (.NET 10, WPF) that turns Xbox controller
 - When a task starts, set its status to `In Progress` in `docs/Tasks/TRACKER.md`. When all its acceptance criteria are met, set it to `Done`.
 - New tasks get the next free number, a folder `docs/Tasks/XCS-{N}/` with `task.md`, and a row in `docs/Tasks/TRACKER.md`.
 - All interface text goes into resource files (EN and RU). No hard-coded strings in code or XAML.
+- Never write comments that restate what the code already says (e.g. `// increment counter`, `/// Interaction logic for MainWindow.xaml`). A comment is allowed only to explain *why*: a non-obvious reason, constraint or workaround.
+
+## Build configuration and packages
+
+- Properties shared by all projects (target framework, `Nullable`, `ImplicitUsings`, `DebugType`, etc.) live only in `Directory.Build.props`. Project files contain only what is specific to that project.
+- NuGet packages use Central Package Management. Versions live only in `Directory.Packages.props` (`<PackageVersion Include="..." Version="..." />`).
+- In a `.csproj`, reference a package without a version: `<PackageReference Include="..." />`. Never put `Version` or `VersionOverride` in a `.csproj`.
+- To add or update a package: change `Directory.Packages.props` first, then add the versionless `PackageReference` to the project.
+
+## Test-driven development
+
+All code is written strictly by TDD:
+
+1. **Red:** write a test for the next piece of behavior. Run it and confirm it fails.
+2. **Green:** write the minimum code that makes the test pass. Run all tests.
+3. **Refactor:** clean up code and tests. All tests stay green.
+
+- Never write production code without a failing test that requires it.
+- Tests live in `tests/`, in the test project matching the production project (`XboxControllerStation.Core` → `XboxControllerStation.Core.Tests`).
+- A task is not done while any test fails.
+- Exceptions (no unit tests; verified manually against the task's acceptance criteria):
+  - XAML views and their code-behind;
+  - thin wrappers over Win32 APIs (XInput, `SendInput`, etc.) that only forward calls and contain no logic;
+  - project and build configuration.
+- Everything else — logic in `XboxControllerStation.Core` and view models — has no exceptions.
+
+## Branches
+
+- `develop` is the integration branch. `master` is the release branch.
+- Each task is done in its own branch `feature/XCS-{N}`, created from `develop`.
+- When the task is done, the branch is merged back into `develop`.
+- Do not commit task work directly to `develop` or `master`.
 
 ## Commit messages
 
