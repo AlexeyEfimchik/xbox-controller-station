@@ -24,4 +24,7 @@ public static class AppStrings
     public const string LanguageLabel = nameof(LanguageLabel);
     public const string LanguageEnglish = nameof(LanguageEnglish);
     public const string LanguageRussian = nameof(LanguageRussian);
+    public const string CloseDialogMessage = nameof(CloseDialogMessage);
+    public const string MinimizeButton = nameof(MinimizeButton);
+    public const string ExitButton = nameof(ExitButton);
 }

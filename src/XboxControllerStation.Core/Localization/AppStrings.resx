@@ -63,4 +63,13 @@
   <data name="LanguageRussian" xml:space="preserve">
     <value>Русский</value>
   </data>
+  <data name="CloseDialogMessage" xml:space="preserve">
+    <value>Minimize the app to the tray or exit?</value>
+  </data>
+  <data name="MinimizeButton" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="ExitButton" xml:space="preserve">
+    <value>Exit</value>
+  </data>
 </root>
